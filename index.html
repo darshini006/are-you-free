@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Are You Free?</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 600px;
+        margin: 60px auto;
+        background-color: #f0f4ff;
+        color: #333;
+      }
+
+      h1 { color: #4a6cf7; }
+
+      .card {
+        background: white;
+        padding: 24px;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        margin-bottom: 24px;
+      }
+
+      input[type="text"] {
+        width: 100%;
+        padding: 10px;
+        font-size: 16px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        margin-top: 8px;
+        box-sizing: border-box;
+      }
+
+      .day-row {
+        display: flex;
+        align-items: center;
+        margin: 10px 0;
+        gap: 12px;
+      }
+
+      .day-row label {
+        width: 100px;
+      }
+
+      .day-row input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+      }
+
+      button {
+        background-color: #4a6cf7;
+        color: white;
+        border: none;
+        padding: 12px 24px;
+        font-size: 16px;
+        border-radius: 8px;
+        cursor: pointer;
+        margin-top: 16px;
+      }
+
+      button:hover {
+        background-color: #3a5ce5;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Are You Free?</h1>
+    <p>Check the days you're free this week.</p>
+
+    <div class="card">
+      <label>Your name:</label>
+      <input type="text" id="nameInput" placeholder="e.g. Darshini" />
+
+      <div class="day-row">
+        <input type="checkbox" id="mon" />
+        <label for="mon">Monday</label>
+      </div>
+      <div class="day-row">
+        <input type="checkbox" id="tue" />
+        <label for="tue">Tuesday</label>
+      </div>
+      <div class="day-row">
+        <input type="checkbox" id="wed" />
+        <label for="wed">Wednesday</label>
+      </div>
+      <div class="day-row">
+        <input type="checkbox" id="thu" />
+        <label for="thu">Thursday</label>
+      </div>
+      <div class="day-row">
+        <input type="checkbox" id="fri" />
+        <label for="fri">Friday</label>
+      </div>
+      <div class="day-row">
+        <input type="checkbox" id="sat" />
+        <label for="sat">Saturday</label>
+      </div>
+      <div class="day-row">
+        <input type="checkbox" id="sun" />
+        <label for="sun">Sunday</label>
+      </div>
+
+      <button onclick="submitAvailability()">Submit</button>
+    </div>
+
+    <div class="card" id="result" style="display:none;">
+      <h2>Submitted!</h2>
+      <p id="resultText"></p>
+    </div>
+
+    <script>
+      function submitAvailability() {
+        const name = document.getElementById("nameInput").value;
+        const days = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
+        const dayNames = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+        
+        const freeDays = days
+          .filter((day, i) => document.getElementById(day).checked)
+          .map((day, i) => dayNames[days.indexOf(day)]);
+
+        if (!name) {
+          alert("Please enter your name!");
+          return;
+        }
+
+        document.getElementById("resultText").innerText =
+          name + " is free on: " + freeDays.join(", ");
+        document.getElementById("result").style.display = "block";
+      }
+    </script>
+  </body>
+</html>
