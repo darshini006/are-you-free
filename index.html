@@ -108,6 +108,14 @@
       <p id="resultText"></p>
     </div>
 
+    <div class="card">
+  <button onclick="showOverlap()">See when we're all free 🗓️</button>
+  <div id="overlapResult" style="display:none; margin-top: 16px;">
+    <h2>Everyone is free on:</h2>
+    <div id="overlapDays"></div>
+  </div>
+</div>
+
     <script>
       function submitAvailability() {
         const name = document.getElementById("nameInput").value;
@@ -123,10 +131,41 @@
           return;
         }
 
-        document.getElementById("resultText").innerText =
-          name + " is free on: " + freeDays.join(", ");
-        document.getElementById("result").style.display = "block";
+        fetch('/submit', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ name, freeDays })
+})
+.then(res => res.json())
+.then(data => {
+  document.getElementById("resultText").innerText =
+    name + " is free on: " + freeDays.join(", ");
+  document.getElementById("result").style.display = "block";
+})
       }
+
+      function showOverlap() {
+    fetch('/overlap')
+      .then(res => res.json())
+      .then(data => {
+        const container = document.getElementById('overlapDays')
+        if (data.overlap.length === 0) {
+          container.innerText = "No days work for everyone yet!"
+        } else {
+          container.innerHTML = data.overlap
+            .map(day => `<div style="
+              background: #4a6cf7;
+              color: white;
+              padding: 10px 20px;
+              border-radius: 8px;
+              margin: 8px 0;
+              font-size: 18px;
+            ">${day}</div>`)
+            .join('')
+        }
+        document.getElementById('overlapResult').style.display = 'block'
+      })
+  }
     </script>
   </body>
 </html>
